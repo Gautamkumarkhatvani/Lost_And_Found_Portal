@@ -1,0 +1,9 @@
+{
+
+  "dependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "devDependencies": {
+    "wait-on": "^9.0.1"
+  }
+}

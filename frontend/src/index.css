@@ -1,0 +1,219 @@
+/* ------------------- Body & Layout ------------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.app-container, div {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ------------------- Headings ------------------- */
+h1 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+}
+
+h2 {
+  color: #444;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+/* ------------------- Form ------------------- */
+form {
+  background: linear-gradient(145deg, #ffffff, #f0f3f7);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  margin-bottom: 30px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+form input, form textarea, form select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 18px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+form input:focus, form textarea:focus, form select:focus {
+  border: 1px solid #007bff;
+  box-shadow: 0 0 10px rgba(0,123,255,0.2);
+  outline: none;
+}
+
+textarea.form-input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.form-row > input,
+.form-row > select {
+  flex: 1;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(to right, #007bff, #0056b3);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background: linear-gradient(to right, #0056b3, #003f7f);
+  transform: translateY(-2px);
+}
+
+form p {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+form p a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+form p a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------- Item Lists ------------------- */
+.item-lists-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.item-list {
+  flex: 1;
+  min-width: 300px;
+}
+
+.item-list h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ------------------- Item Card ------------------- */
+.item-card {
+  padding: 18px 22px;
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Lost & Found Color Coding */
+.lost {
+  border-left: 6px solid #e74c3c;
+  background-color: #fdecea;
+}
+
+.found {
+  border-left: 6px solid #27ae60;
+  background-color: #dafae8;
+}
+
+/* Buttons inside cards */
+.item-card button {
+  margin-top: 10px;
+  width: 150px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.item-card button.mark-returned {
+  background-color: #28a745;
+}
+
+.item-card button.mark-returned:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.item-card button.delete {
+  background-color: #e74c3c;
+}
+
+.item-card button.delete:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* No items message */
+.no-items {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* ------------------- Responsive ------------------- */
+.item-list .item-card {
+  width: 100%;
+}
+
+@media screen and (min-width: 600px) {
+  .item-list .item-card {
+    width: calc(50% - 10px);
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 10px;
+  }
+
+  .item-list .item-card:nth-child(2n) {
+    margin-right: 0;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .item-list .item-card {
+    width: calc(33.333% - 13px); /* 3 cards per row */
+  }
+}
